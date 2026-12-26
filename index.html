@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year Surprise 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Georgia,serif;text-align:center
+}
+.screen{
+ display:none;min-height:100vh;padding:30px 18px;
+ flex-direction:column;justify-content:center;
+ align-items:center;
+ background:radial-gradient(circle,#29200d,#080808 75%);
+ animation:fade .7s
+}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+h1{color:#f8d878;font-size:34px}
+h2{color:#ffe5a0}
+p{font-size:18px;line-height:1.7}
+.year{font-size:65px;color:gold;font-weight:bold}
+.gift{font-size:95px}
+button{
+ background:linear-gradient(45deg,#b8860b,#ffe9a0);
+ color:#1a1200;border:1px solid #fff0b0;
+ border-radius:30px;padding:15px 28px;
+ font-weight:bold;font-size:15px;margin-top:22px
+}
+.photos{width:100%;max-width:360px;display:grid;gap:14px}
+.photos img{
+ width:100%;height:170px;object-fit:cover;
+ border:3px solid #d6ad46;border-radius:15px
+}
+.gold{color:gold}
+</style>
+</head>
+<body>
+
+<section class="screen active" id="s1">
+ <div class="gift">🎁</div>
+ <h1>Open Your Surprise</h1>
+ <p>A beautiful surprise is waiting for you...</p>
+ <button onclick="next(2)">OPEN YOUR SURPRISE ✨</button>
+</section>
+
+<section class="screen" id="s2">
+ <h1>Happy New Year</h1>
+ <div class="year">2027</div>
+ <div class="gift">🎆</div>
+ <p>New year, new hopes,<br>new dreams and new beginnings.</p>
+ <button onclick="next(3)">CONTINUE →</button>
+</section>
+
+<section class="screen" id="s3">
+ <h1>This Year's Memories</h1>
+ <p>Beautiful moments, unforgettable memories ❤️</p>
+ <div class="photos">
+  <img src="images/image%201.webp" alt="Memory 1">
+  <img src="images/image%202.webp" alt="Memory 2">
+  <img src="images/image%203.webp" alt="Memory 3">
+ </div>
+ <button onclick="next(4)">CONTINUE →</button>
+</section>
+
+<section class="screen" id="s4">
+ <h1>Best Wishes ✨</h1>
+ <p>May this year bring you:</p>
+ <h2>🌟 Endless Happiness</h2>
+ <h2>💛 Great Success</h2>
+ <h2>🌸 Peace & Love</h2>
+ <h2>✨ Beautiful Memories</h2>
+ <p>May your dreams come true!</p>
+ <button onclick="next(5)">CONTINUE →</button>
+</section>
+
+<section class="screen" id="s5">
+ <div class="gift">💖</div>
+ <h1>Thank You!</h1>
+ <p>Thank you for being a part of this journey.</p>
+ <p>May every day bring a reason to smile.</p>
+ <button onclick="next(6)">FINAL SURPRISE →</button>
+</section>
+
+<section class="screen" id="s6">
+ <div class="gift">🎆</div>
+ <h1>Happy New Year 2027</h1>
+ <div class="year">2027</div>
+ <p>May your year shine with happiness,<br>success and endless blessings.</p>
+ <h2 class="gold">Stay Blessed Always ❤️</h2>
+ <p>With Love,</p>
+ <h1>Abdul Raziq</h1>
+ <p class="gold">Made with ❤️</p>
+</section>
+
+<script>
+function next(n){
+ document.querySelectorAll('.screen').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById('s'+n).classList.add('active');
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
